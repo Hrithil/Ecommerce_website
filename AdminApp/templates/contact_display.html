@@ -1,0 +1,44 @@
+{% extends 'dashbord_index.html' %}
+{% block content %}
+
+
+<div class="container table-container">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+            <h4>Contact Form Messages</h4>
+        </div>
+
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Project</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for c in display %}
+                    <tr>
+                        <td>{{c.c_names }}</td>
+                        <td>{{ c.c_emails }}</td>
+                        <td>{{ c.c_phones }}</td>
+                        <td>{{ c.c_projects }}</td>
+                        <td>{{ c.c_subjects }}</td>
+                        <td>{{ c.c_messages }}</td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

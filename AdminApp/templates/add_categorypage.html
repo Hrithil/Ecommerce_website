@@ -1,0 +1,61 @@
+{% extends 'dashbord_index.html' %}
+
+{% block content %}
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Add your Category</h4>
+        <p class="card-description"> Electro Mart </p>
+
+        <form class="forms-sample" method="post" action="{% url 'save_category' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" class="form-control" placeholder="Category Name" name="name1">
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="form-control" name="description1" placeholder="Description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Profile Image</label>
+                <input type="file" class="form-control" name="pimage">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+        <a href="{% url 'display_category' %}">
+            <button class="btn btn-info mt-3">Show Details</button>
+        </a>
+    </div>
+</div>
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+{% if messages %}
+    {% for i in messages %}
+        {% if 'success' in i.tags %}
+            <script>
+                swal("{{ i }}", "", "success");
+            </script>
+        {% elif 'warning' in i.tags %}
+            <script>
+                swal("{{ i }}", "", "warning");
+            </script>
+        {% elif 'error' in i.tags %}
+            <script>
+                swal("{{ i }}", "", "error");
+            </script>
+        {% elif 'info' in i.tags %}
+            <script>
+                swal("{{ i }}", "", "info");
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+{% endblock %}

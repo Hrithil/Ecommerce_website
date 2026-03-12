@@ -1,0 +1,100 @@
+{% extends 'dashbord_index.html' %}
+{% block content %}
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Add your Product</h4>
+        <p class="card-description"> Electro Mart </p>
+
+        <form class="forms-sample" method="post" action="{% url 'save_product' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+
+<div class="col-md-6">
+  <div class="form-group row">
+    <label class="col-sm-3 col-form-label">Product Category</label>
+    <div class="col-sm-9">
+      <select class="form-control" name="cname01" required>
+        <option disabled selected>-- Select product category --</option>
+        {% for c in categories %}
+          <option>{{ c.Category_Name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+</div>
+
+
+
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" class="form-control" placeholder="Category Name" name="product_name01">
+            </div>
+
+             <div class="form-group">
+                <label>Price</label>
+                <input type="text" class="form-control" name="price01">
+            </div>
+
+
+            <div class="form-group">
+                <label>Short Description</label>
+                <textarea   class="form-control" name="description01" placeholder="Description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Detailed Description</label>
+                <textarea   class="form-control" name="description001" placeholder="Description"></textarea>
+            </div>
+
+             <div class="form-group">
+                <label>Brand Name</label>
+                <input type="text" class="form-control" placeholder="Category Name" name="brandname01">
+            </div>
+
+
+            <div class="form-group">
+                <label>Product image1</label>
+                <input type="file" class="form-control" name="productimage1">
+            </div>
+             <div class="form-group">
+                <label>Product image2</label>
+                <input type="file" class="form-control" name="productimage2">
+            </div>
+             <div class="form-group">
+                <label>Product image3</label>
+                <input type="file" class="form-control" name="productimage3">
+            </div>
+
+
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+
+    </div>
+</div>
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+{% if messages %}
+    {% for i in messages %}
+        {% if 'success' in i.tags %}
+            <script>
+                swal("{{ i }}", "", "success");
+            </script>
+        {% elif 'warning' in i.tags %}
+            <script>
+                swal("{{ i }}", "", "warning");
+            </script>
+        {% elif 'error' in i.tags %}
+            <script>
+                swal("{{ i }}", "", "error");
+            </script>
+        {% elif 'info' in i.tags %}
+            <script>
+                swal("{{ i }}", "", "info");
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+{% endblock %}
